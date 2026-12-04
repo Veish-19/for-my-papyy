@@ -159,13 +159,8 @@ footer{text-align:center;font-size:30px;color:var(--berry);padding-top:10px}
   });
 
   // countdown
-  var c = document.getElementById("count"), now = new Date();
-  var target = new Date(now.getFullYear(), 11, 8);
-  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  var days = Math.round((target - today) / 86400000);
-  if (days > 0) c.innerHTML = "<b>" + days + "</b>" + (days === 1 ? "day to go, almost your day" : "days until your day");
-  else if (days === 0) c.innerHTML = "<span class='script' style='font-size:44px;color:var(--berry)'>Today is your day ♥</span>";
-  else c.innerHTML = "<span class='script' style='font-size:38px;color:var(--berry)'>Another year of you, and I’m lucky ♥</span>";
+  var c = document.getElementById("count");
+  c.innerHTML = "<span class='script' style='font-size:44px;color:var(--berry)'>Today is your day ♥</span>";
 
   // reasons
   var box = document.getElementById("reasons");

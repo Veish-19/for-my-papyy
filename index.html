@@ -70,6 +70,16 @@ h1{text-shadow:0 0 30px rgba(239,127,156,.55)}
 .poem{font-style:italic;max-width:28ch;margin:24px auto 0;opacity:.92}
 .vows{list-style:none;padding:0;margin:0;font-size:21px;font-style:italic;display:grid;gap:16px;text-align:center}
 .vows li::before{content:"♥  ";color:var(--rose2);font-style:normal}
+[hidden]{display:none!important}
+a.btn{display:inline-block;text-decoration:none}
+.garden{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 4px}
+.fl{background:none;border:0;padding:0;cursor:pointer;animation:bloom .9s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i)*.12s)}
+.fl:nth-child(3n+2){margin-top:28px}
+.fl svg{width:100%;height:auto;display:block;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite;animation-delay:calc(var(--i)*-.6s)}
+.fl:focus-visible{outline:3px solid var(--berry);outline-offset:3px;border-radius:12px}
+.fl.on svg{filter:drop-shadow(0 0 12px rgba(239,127,156,.8))}
+@keyframes sway{50%{transform:rotate(4deg)}}
+@keyframes bloom{from{opacity:0;transform:scale(.2) translateY(36px)}}
 footer{text-align:center;font-size:30px;color:var(--berry);padding-top:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
@@ -83,7 +93,7 @@ footer{text-align:center;font-size:30px;color:var(--berry);padding-top:10px}
   <p class="hint">Tap the envelope to open it</p>
 </div>
 
-<main>
+<main id="page1">
   <section>
     <p class="script sub">Happy birthday to the love of my life</p>
     <h1 id="hero">my love</h1>
@@ -114,6 +124,13 @@ footer{text-align:center;font-size:30px;color:var(--berry);padding-top:10px}
       <li>To keep making you laugh until we’re old</li>
       <li>To choose you, again and again</li>
     </ul>
+  </section>
+
+  <section>
+    <h2>Some flowers for you</h2>
+    <p class="poem" style="margin:-6px auto 26px">Tap a flower. Each one carries a little wish.</p>
+    <div class="garden" id="garden"></div>
+    <p id="fmsg" class="script" aria-live="polite" style="font-size:30px;color:var(--berry);min-height:2.4em;margin:26px 0 0"></p>
   </section>
 
   <section>
@@ -203,6 +220,40 @@ footer{text-align:center;font-size:30px;color:var(--berry);padding-top:10px}
     this.textContent = "Happy birthday ♥";
     var p = document.querySelector(".cake").getBoundingClientRect();
     burst(p.left + p.width/2, p.top + p.height/3, 36);
+  });
+
+  // page 2: flower garden
+  var COLORS = ["#ef5f86","#f7a1b8","#ff8a5c","#c76bd1","#ffd166","#f4577a","#ff9fb2","#e0597f","#b980f0"];
+  var WISHES = [
+    "May your day be as beautiful as you are.",
+    "You make every place feel like spring.",
+    "For your smile, which outshines every petal.",
+    "Grow, glow and bloom. I’ll be here for all of it.",
+    "A flower for every time you made me smile.",
+    "For the softest heart I know.",
+    "You are my favourite person to love.",
+    "May all your wishes bloom this year.",
+    "Forever isn’t long enough with you."
+  ];
+  function flower(c, n){
+    var p = "";
+    for (var k = 0; k < n; k++) p += '<ellipse cx="0" cy="-17" rx="10" ry="18" fill="' + c + '" transform="rotate(' + (k * 360 / n) + ')"/>';
+    return '<svg viewBox="0 0 100 150" aria-hidden="true"><path d="M50 62C48 95 52 120 50 150" stroke="#5aa469" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 108C34 100 26 104 22 96 36 92 48 98 50 108z" fill="#6bb87a"/><path d="M50 120C66 110 74 114 80 106 64 102 52 108 50 120z" fill="#6bb87a"/><g transform="translate(50 45)">' + p + '<circle r="9" fill="#e9a96b"/></g></svg>';
+  }
+  var garden = document.getElementById("garden"), fmsg = document.getElementById("fmsg");
+  COLORS.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.className = "fl";
+    b.style.setProperty("--i", i);
+    b.setAttribute("aria-label", "Flower " + (i + 1) + ", tap for a wish");
+    b.innerHTML = flower(c, i % 2 ? 8 : 6);
+    b.addEventListener("click", function(){
+      b.classList.add("on");
+      fmsg.textContent = WISHES[i];
+      var r = b.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 3, 10);
+    });
+    garden.appendChild(b);
   });
 
   function burst(x, y, n){

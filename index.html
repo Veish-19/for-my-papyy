@@ -66,6 +66,10 @@ main,#intro{position:relative;z-index:1}
 #wishmsg{min-height:2.4em;margin:18px 0 0;font-size:30px;color:var(--berry)}
 .pop{position:fixed;z-index:60;pointer-events:none;font-size:22px;animation:pop 1.6s ease-out forwards}
 @keyframes pop{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(var(--r));opacity:0}}
+h1{text-shadow:0 0 30px rgba(239,127,156,.55)}
+.poem{font-style:italic;max-width:28ch;margin:24px auto 0;opacity:.92}
+.vows{list-style:none;padding:0;margin:0;font-size:21px;font-style:italic;display:grid;gap:16px;text-align:center}
+.vows li::before{content:"♥  ";color:var(--rose2);font-style:normal}
 footer{text-align:center;font-size:30px;color:var(--berry);padding-top:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
@@ -81,17 +85,18 @@ footer{text-align:center;font-size:30px;color:var(--berry);padding-top:10px}
 
 <main>
   <section>
-    <p class="script sub">Happy birthday</p>
+    <p class="script sub">Happy birthday to the love of my life</p>
     <h1 id="hero">my love</h1>
     <p id="count"></p>
+    <p class="poem">You are my favourite hello, my calm in every storm, and my sweetest adventure.</p>
   </section>
 
   <section>
     <h2>A little letter</h2>
     <div class="letter">
-      <p>Every year I find a new reason to be grateful that I get to know you, and this one is no different.</p>
-      <p>You make ordinary days feel like they were planned just for us. I wanted to give you something that lasts longer than a message, so I built you a tiny corner of the internet that is only about you.</p>
-      <p>Happy birthday. I hope today is as warm, kind and bright as you are.</p>
+      <p>My love, if I could gather every star and place it in your hands, it still wouldn’t come close to how much you mean to me.</p>
+      <p>You turned ordinary days into the ones I want to remember forever. Your voice is my favourite sound, your smile is my favourite place to rest, and home, to me, now means wherever you are. I built you this little corner of the internet because you deserve something made only with you in mind.</p>
+      <p>Happy birthday, my heart. Thank you for being exactly who you are, and for letting me love you. I would choose you in every lifetime.</p>
       <p class="sign script" id="from">Yours, always</p>
     </div>
   </section>
@@ -99,6 +104,16 @@ footer{text-align:center;font-size:30px;color:var(--berry);padding-top:10px}
   <section>
     <h2>Things I love about you</h2>
     <div class="reasons" id="reasons"></div>
+  </section>
+
+  <section>
+    <h2>My promises to you</h2>
+    <ul class="vows">
+      <li>To hold your hand through every season</li>
+      <li>To be your safe place on the hard days</li>
+      <li>To keep making you laugh until we’re old</li>
+      <li>To choose you, again and again</li>
+    </ul>
   </section>
 
   <section>
@@ -118,7 +133,7 @@ footer{text-align:center;font-size:30px;color:var(--berry);padding-top:10px}
     <p id="wishmsg" class="script" aria-live="polite"></p>
   </section>
 
-  <footer class="script">I love you, today and every day.</footer>
+  <footer class="script">I love you, today, tomorrow, and for all the days after.</footer>
 </main>
 
 <script>
@@ -143,7 +158,7 @@ footer{text-align:center;font-size:30px;color:var(--berry);padding-top:10px}
   var bg = document.getElementById("bg");
   for (var i = 0; i < 16; i++) {
     var h = document.createElement("i");
-    h.textContent = "♥";
+    h.textContent = i % 4 === 0 ? "🌹" : "♥";
     h.style.left = (Math.random() * 100) + "%";
     h.style.fontSize = (14 + Math.random() * 26) + "px";
     h.style.animationDuration = (14 + Math.random() * 16) + "s";
@@ -184,7 +199,7 @@ footer{text-align:center;font-size:30px;color:var(--berry);padding-top:10px}
     blown = true;
     document.querySelector(".flame").classList.add("out");
     document.querySelector(".glow").classList.add("out");
-    document.getElementById("wishmsg").textContent = "Wish made. I’ll do my best to help it come true.";
+    document.getElementById("wishmsg").textContent = "Wish made. Whatever it is, I’ll spend my life helping it come true.";
     this.textContent = "Happy birthday ♥";
     var p = document.querySelector(".cake").getBoundingClientRect();
     burst(p.left + p.width/2, p.top + p.height/3, 36);

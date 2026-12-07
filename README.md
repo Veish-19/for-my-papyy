@@ -1,6 +1,6 @@
 # Birthday Website 💌
 
-A romantic one-page birthday website. It opens with a sealed envelope, then shows a love letter, a list of reasons you love her, a few promises, and a birthday cake where she can blow out the candle and make a wish.
+A romantic one-page birthday website. It opens with a sealed envelope, then shows a love letter, a list of reasons you love her, a few promises, a garden of flowers she can tap for little wishes, and a birthday cake where she can blow out the candle and make a wish.
 
 ## What's included
 
@@ -50,7 +50,11 @@ Search for `My promises to you`. Each `<li>...</li>` is one promise.
 
 Search for `Happy birthday to the love of my life` and `You are my favourite hello` to change the text at the top of the page.
 
-### 6. Colours
+### 6. The flowers
+
+In the script section, find the `COLORS` and `WISHES` lists. Each flower has one colour and one wish, matched by position, so keep both lists the same length (9 by default). The wish appears when she taps that flower. To add more flowers, add an entry to both lists.
+
+### 7. Colours
 
 At the top of the file, in the `<style>` section, the colours are defined as variables (`--berry`, `--rose`, `--bg` and so on). Change the hex values to restyle the whole page.
 
